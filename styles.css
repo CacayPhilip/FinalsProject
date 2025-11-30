@@ -1,0 +1,450 @@
+:root {
+  --primary-dark: #1a1a1a;
+  --secondary-dark: #2b2b2b;
+  --accent-color: #00ffcc;
+  --accent-hover: #00ccaa;
+  --text-light: #f1f1f1;
+  --text-muted: #b0b0b0;
+  --border-subtle: rgba(255,255,255,0.06);
+  --overlay-dark: rgba(0,0,0,0.6);
+  --overlay-light: rgba(0,0,0,0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.6;
+  color: var(--text-light);
+  overflow-x: hidden;
+}
+
+body {
+  background: url('images/banner.png') center/cover no-repeat fixed;
+  background-color: var(--primary-dark);
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+  overflow-y: auto;
+}
+
+footer {
+  margin: 0;
+  flex-shrink: 0;
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--primary-dark);
+}
+
+.hero {
+  height: 50vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--overlay-dark);
+  z-index: 1;
+}
+
+.hero > div {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 5vw, 3.5rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+}
+
+.hero p {
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  margin-bottom: 2rem;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+}
+
+.btn-gh {
+  background-color: var(--accent-color);
+  color: #0a0a0a;
+  font-weight: 600;
+  font-size: 1rem;
+  border: 2px solid var(--accent-color);
+  padding: 0.75rem 1.75rem;
+  border-radius: 6px;
+  transition: all 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  cursor: pointer;
+  display: inline-block;
+  text-decoration: none;
+  margin: 0.5rem;
+}
+
+.btn-gh:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 255, 204, 0.3);
+}
+
+.btn-gh:focus {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(0, 255, 204, 0.2);
+}
+
+.btn-gh:active {
+  transform: translateY(0);
+}
+
+
+
+.small-carousel {
+  max-height: 400px;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+
+.carousel-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.carousel-caption {
+  background: var(--overlay-light);
+  backdrop-filter: blur(4px);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  border: 1px solid var(--border-subtle);
+}
+
+.carousel-caption h5,
+.carousel-caption p {
+  color: var(--text-light);
+  margin: 0;
+}
+
+.small-carousel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  transition: opacity 300ms ease;
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+  opacity: 1;
+}
+
+#foodcontent .card {
+  background-color: var(--secondary-dark);
+  color: var(--text-light);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  height: 100%;
+}
+
+#foodcontent .card .card-body {
+  background: transparent;
+  padding: 1.25rem;
+}
+
+#foodcontent .card .card-title {
+  color: var(--accent-color);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+
+#foodcontent .card .card-text,
+#foodcontent .card ul {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+#foodcontent .card:hover {
+  transform: translateY(-8px);
+  background-color: var(--primary-dark);
+  border-color: var(--accent-color);
+  box-shadow: 0 12px 28px rgba(0, 255, 204, 0.15);
+}
+
+#foodcontent .card-img-top {
+  filter: brightness(0.92);
+  transition: filter 300ms ease;
+  height: 200px;
+  object-fit: cover;
+}
+
+#foodcontent .card:hover .card-img-top {
+  filter: brightness(1);
+}
+
+
+@media (max-width: 992px) {
+  .small-carousel {
+    max-height: 300px;
+  }
+  .carousel-wrap {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .small-carousel {
+    max-height: 250px;
+  }
+  .carousel-wrap {
+    padding: 0.75rem;
+    max-width: 100%;
+  }
+  .hero h1 {
+    margin-bottom: 0.75rem;
+  }
+  .btn-gh {
+    padding: 0.65rem 1.5rem;
+    font-size: 0.9rem;
+    margin: 0.35rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .carousel-wrap {
+    padding: 0.5rem;
+  }
+  .btn-gh {
+    padding: 0.6rem 1.25rem;
+    font-size: 0.85rem;
+    margin: 0.25rem;
+  }
+}
+
+.section-header {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, rgba(26, 26, 26, 0.8) 100%);
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  padding: 2rem 1.5rem;
+  max-width: 700px;
+  margin: 0 auto 2rem auto;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  transition: all 300ms ease;
+}
+
+.section-header h1 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.section-header p {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.section-header p:last-child {
+  margin-bottom: 0;
+}
+
+.listofgames {
+  max-width: 1200px;
+  margin: 3rem auto;
+}
+
+.listofgames h1 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.listofgames > p {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+}
+
+.game-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  columns: 3;
+  -webkit-columns: 3;
+  -moz-columns: 3;
+  column-gap: 2.5rem;
+  column-rule: 1px solid var(--border-subtle);
+}
+
+.game-list li {
+  break-inside: avoid;
+  padding: 0.5rem 0;
+  color: var(--text-light);
+  font-size: 0.95rem;
+  transition: all 200ms ease;
+  padding-left: 0.5rem;
+}
+
+.game-list li:hover {
+  color: var(--accent-color);
+  transform: translateX(4px);
+}
+
+@media (max-width: 992px) {
+  .game-list { 
+    columns: 2; 
+    -webkit-columns: 2; 
+    -moz-columns: 2;
+    column-gap: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .listofgames {
+    margin: 2rem auto;
+  }
+}
+
+@media (max-width: 576px) {
+  .game-list { 
+    columns: 1; 
+    -webkit-columns: 1; 
+    -moz-columns: 1;
+    column-rule: none;
+  }
+}
+
+/* Navbar enhancements */
+.navbar {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  letter-spacing: 0.5px;
+  transition: all 300ms ease;
+}
+
+.navbar-brand:hover {
+  color: var(--accent-color) !important;
+}
+
+.nav-link {
+  transition: all 300ms ease;
+  position: relative;
+  margin: 0 0.5rem;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent-color);
+  transition: all 300ms ease;
+  transform: translateX(-50%);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link:hover {
+  color: var(--accent-color) !important;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--primary-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-color);
+  border-radius: 5px;
+  transition: background 300ms ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-hover);
+}
+
+/* General link styling */
+a {
+  color: var(--accent-color);
+  text-decoration: none;
+  transition: color 300ms ease;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+/* Heading consistency */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* Container padding */
+.container {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Utility animations */
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+main {
+  animation: fadeIn 600ms ease;
+}
+
